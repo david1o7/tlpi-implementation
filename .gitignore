@@ -1,1 +1,10 @@
+# Object Files
 *.o
+*.ko
+*.obj
+*.elf
+
+#Executables
+*.exe
+*.out
+*x86_64
