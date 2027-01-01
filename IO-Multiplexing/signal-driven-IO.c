@@ -6,16 +6,16 @@
 #include <signal.h>
 #include <errno.h>
 
-static volatile sig_atomic_t gotSigio = 0;
+static volatile sig_atomic_t gotSigio = 0; //atomically read and written so it doesnt get corrupted on being interrupted during a unexpected signal
 
 static void sigioHandler(int sig) {
 	(void) sig;
-	gotSigio = 1;
+	gotSigio = 1; //proper signal handler
 }
 
 int main() {
 	struct sigaction sa;
-	sigemptyset(&sa.sa_mask);
+	sigemptyset(&sa.sa_mask); //clearing the newly allocated space for the sig action instance i am implementing
 	sa.sa_flags = SA_RESTART;
 	sa.sa_handler = sigioHandler;
 
